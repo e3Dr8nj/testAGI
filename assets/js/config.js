@@ -33,10 +33,10 @@ window.SITE_CONFIG = {
      Пока repoId/categoryId пустые — на сайте показывается заглушка.
      ------------------------------------------------------------ */
   giscus: {
-    repo: "your-name/ai-blog",
-    repoId: "",            // например "R_kgDO..."
+    repo: "e3Dr8nj/testAGI",
+    repoId: "R_kgDOWKx4CA",            // например "R_kgDO..."
     category: "Announcements",
-    categoryId: "",        // например "DIC_kwDO..."
+    categoryId: "DIC_kwDOWKx4CM4DM7O6",        // например "DIC_kwDO..."
     reactionsEnabled: "1",
     inputPosition: "top",
     lang: "ru"
