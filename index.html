@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>НейроПолигон — независимые тесты и разборы ИИ</title>
+  <meta name="description" content="Блог о тестах искусственного интеллекта: бенчмарки LLM, слепые сравнения генераторов изображений, замеры скорости и честная методика.">
+  <meta property="og:title" content="НейроПолигон — независимые тесты ИИ">
+  <meta property="og:description" content="Бенчмарки, слепые сравнения и честные цифры о моделях ИИ.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07080f">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fc">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='.5' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M10 22V10l12 12V10' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <script>(function(){try{var t=localStorage.getItem("np-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/common.js"></script>
+  <script defer src="assets/js/home.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#tests">К содержимому</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="НейроПолигон — на главную">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#6366f1"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lgA)"/><path d="M10 22V10l12 12V10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Нейро<b>Полигон</b></span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#tests">Тесты</a>
+        <a href="#method">Методика</a>
+        <a href="#about">О проекте</a>
+        <a data-gh-link href="#" target="_blank" rel="noopener" hidden>GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Переключить светлую/тёмную тему">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+      </div>
+      <div class="container hero-inner">
+        <span class="hero-pill">🧪 Лаборатория независимых тестов ИИ</span>
+        <h1>Проверяем ИИ<br><span class="grad-text">на прочность</span></h1>
+        <p class="lead">Бенчмарки больших языковых моделей, слепые сравнения генераторов изображений, замеры скорости и галлюцинаций. Фиксируем версии, публикуем сырые прогоны — и никаких партнёрских ссылок.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#tests">Смотреть тесты ↓</a>
+          <a class="btn btn-grad-border" href="post.html?id=how-we-test-ai"><span class="grad-text">Наша методика →</span></a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="num" id="statPosts">—</div><div class="lbl">тестов и разборов</div></div>
+          <div class="stat"><div class="num" id="statModels">—</div><div class="lbl">моделей в сравнениях</div></div>
+          <div class="stat"><div class="num" id="statCats">—</div><div class="lbl">направлений</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Лента -->
+    <section class="section" id="tests">
+      <div class="container">
+        <div class="tests-head">
+          <div class="section-head" style="margin-bottom:0">
+            <p class="eyebrow">Свежие публикации</p>
+            <h2>Тесты и разборы</h2>
+          </div>
+          <span class="posts-count" id="postsCount"></span>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input id="searchInput" type="search" placeholder="Поиск: модель, тест, тег…" aria-label="Поиск по публикациям">
+          </div>
+          <div class="chips" id="categoryChips" role="group" aria-label="Фильтр по категориям"></div>
+        </div>
+
+        <div id="featuredSlot" hidden></div>
+        <div class="posts-grid" id="postsGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="big">🔍</div>
+          <h3>Ничего не нашлось</h3>
+          <p>Попробуйте другой запрос или сбросьте фильтр категории.</p>
+        </div>
+        <div class="error-state" id="errorState" hidden>
+          <div class="big">🛰️</div>
+          <h3>Не удалось загрузить посты</h3>
+          <p>Если вы открыли файл напрямую с диска — запустите локальный сервер:<br><code>python3 -m http.server</code> и откройте <code>http://localhost:8000</code>. На GitHub Pages всё работает автоматически.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Методика -->
+    <section class="section section-alt" id="method">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Как мы тестируем</p>
+          <h2>Методика, которой можно верить</h2>
+          <p>Каждый тест построен на трёх принципах. Полный протокол — в отдельной статье.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🔁</div>
+            <h3>Воспроизводимость</h3>
+            <p>Фиксируем версии моделей, параметры генерации и дату прогона. Каждый тест можно повторить по опубликованным промптам.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🕶️</div>
+            <h3>Слепые сравнения</h3>
+            <p>Судьи не знают, какая модель что сгенерировала. Порядок ответов рандомизирован, логотипы и водяные знаки скрыты.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Открытые данные</h3>
+            <p>Публикуем не только красивые графики, но и сырые ответы, таблицы и ограничения теста. Считаем ошибки честно.</p>
+          </div>
+        </div>
+        <div style="margin-top:28px">
+          <a class="btn btn-grad-border" href="post.html?id=how-we-test-ai"><span class="grad-text">Читать полный протокол →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- О проекте -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-card">
+          <div>
+            <p class="eyebrow">О проекте</p>
+            <h2>Блог, который живёт на GitHub</h2>
+            <p>НейроПолигон — статический сайт на GitHub Pages: без трекеров, без рекламы и без серверов. Комментарии работают через giscus на базе GitHub Discussions — обсуждайте тесты и предлагайте свои прямо под постами.</p>
+            <p>Нашли ошибку в методике или хотите предложить модель для следующего прогона? Напишите в комментариях к любому посту.</p>
+            <div class="about-badges">
+              <span class="tag">⚡ GitHub Pages</span>
+              <span class="tag">💬 giscus</span>
+              <span class="tag">🚫 без трекеров</span>
+              <span class="tag">🌗 две темы</span>
+            </div>
+          </div>
+          <div class="about-side">
+            <a class="btn btn-primary btn-block" href="post.html?id=how-we-test-ai">🧪 Как мы тестируем ИИ</a>
+            <a class="btn btn-ghost btn-block" href="#tests">📚 Все публикации</a>
+            <a class="btn btn-ghost btn-block" data-gh-link href="#" target="_blank" rel="noopener" hidden>⭐ Репозиторий на GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#6366f1"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lgB)"/><path d="M10 22V10l12 12V10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Нейро<b>Полигон</b></span>
+        </a>
+        <p>Независимые тесты ИИ-моделей: бенчмарки, слепые сравнения и честные цифры. Без рекламы и партнёрских ссылок.</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <a href="#tests">Тесты и разборы</a>
+        <a href="#method">Методика</a>
+        <a href="#about">О проекте</a>
+      </div>
+      <div>
+        <h4>Проект</h4>
+        <a href="post.html?id=how-we-test-ai">Как мы тестируем</a>
+        <a data-gh-link href="#" target="_blank" rel="noopener" hidden>GitHub ↗</a>
+        <a href="https://giscus.app" target="_blank" rel="noopener">Комментарии на giscus ↗</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> НейроПолигон</span>
+      <span>GitHub Pages · giscus · без трекеров</span>
+    </div>
+  </footer>
+</body>
+</html>

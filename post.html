@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Пост — НейроПолигон</title>
+  <meta name="description" content="Независимые тесты и разборы ИИ.">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07080f">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fc">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='.5' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M10 22V10l12 12V10' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <script>(function(){try{var t=localStorage.getItem("np-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/common.js"></script>
+  <script defer src="assets/js/markdown.js"></script>
+  <script defer src="assets/js/post.js"></script>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="НейроПолигон — на главную">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#6366f1"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lgA)"/><path d="M10 22V10l12 12V10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Нейро<b>Полигон</b></span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html#tests">Тесты</a>
+        <a href="index.html#method">Методика</a>
+        <a href="index.html#about">О проекте</a>
+        <a data-gh-link href="#" target="_blank" rel="noopener" hidden>GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Переключить светлую/тёмную тему">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="post-wrap">
+    <a class="back-link" href="index.html#tests">← Все тесты</a>
+
+    <!-- Скелетон загрузки -->
+    <div id="postSkeleton" aria-hidden="true">
+      <div class="skel" style="height:26px;width:220px;margin-bottom:18px"></div>
+      <div class="skel" style="height:44px;width:90%;margin-bottom:12px"></div>
+      <div class="skel" style="height:44px;width:60%;margin-bottom:24px"></div>
+      <div class="skel" style="height:230px;border-radius:20px;margin-bottom:30px"></div>
+      <div class="skel" style="height:16px;margin-bottom:10px"></div>
+      <div class="skel" style="height:16px;width:92%;margin-bottom:10px"></div>
+      <div class="skel" style="height:16px;width:75%"></div>
+    </div>
+
+    <!-- Пост -->
+    <article id="postArticle" hidden>
+      <div class="post-meta" id="postMeta"></div>
+      <h1 class="post-title" id="postTitle"></h1>
+      <p class="post-lead" id="postLead"></p>
+      <div class="cover post-cover" id="postCover"></div>
+
+      <div id="postResults"></div>
+      <div class="prose" id="postContent"></div>
+
+      <div class="post-tags" id="postTags"></div>
+
+      <div class="share-row">
+        <span class="lbl">Поделиться:</span>
+        <button class="btn btn-ghost btn-sm" id="shareCopy" type="button">🔗 Копировать ссылку</button>
+        <a class="btn btn-ghost btn-sm" id="shareTg" href="#" target="_blank" rel="noopener">✈️ Telegram</a>
+        <a class="btn btn-ghost btn-sm" id="shareX" href="#" target="_blank" rel="noopener">𝕏 Twitter</a>
+      </div>
+
+      <div class="author-card">
+        <div class="author-ava" id="authorAva">🤖</div>
+        <div>
+          <div class="name" id="authorName"></div>
+          <div class="bio" id="authorBio"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Не найдено -->
+    <div class="nf-wrap" id="notFound" hidden>
+      <div class="nf-code">404</div>
+      <h2>Такого поста нет</h2>
+      <p>Возможно, он был удалён или ссылка содержит опечатку.</p>
+      <a class="btn btn-primary" href="index.html">← Вернуться на главную</a>
+    </div>
+
+    <!-- Похожие -->
+    <section class="related-section" id="relatedSection">
+      <div class="section-head">
+        <p class="eyebrow">Читайте дальше</p>
+        <h2>Похожие публикации</h2>
+      </div>
+      <div class="related-grid" id="relatedGrid"></div>
+    </section>
+
+    <!-- Комментарии -->
+    <section class="comments-section" id="comments">
+      <div class="section-head">
+        <p class="eyebrow">Обсуждение</p>
+        <h2>Комментарии</h2>
+        <p>Вход через GitHub. Будьте вежливы и аргументируйте — лучшие идеи попадают в следующие тесты.</p>
+      </div>
+      <div class="comments-card">
+        <div id="giscusBox"><div class="giscus"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:0">
+      <span>© <span id="year">2026</span> НейроПолигон</span>
+      <span><a href="index.html" style="color:inherit">На главную</a> · GitHub Pages · giscus</span>
+    </div>
+  </footer>
+</body>
+</html>
